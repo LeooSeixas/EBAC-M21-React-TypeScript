@@ -1,73 +1,55 @@
-# React + TypeScript + Vite
+# 📚 Catálogo de Livros - React + TypeScript
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+![Preview do Projeto](./src/assets/hero.png)
 
-Currently, two official plugins are available:
+Uma aplicação de gerenciamento de livros desenvolvida em **React** com **TypeScript**, focada em aplicar tipagem estática, organização de componentes e integração real com uma API externa via **crudcrud.com**.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## 🚀 Funcionalidades
 
-## React Compiler
+- **Listar Livros:** Busca e exibição dos livros cadastrados diretamente da API.
+- **Adicionar Livro:** Cadastro de título, autor e status ("Lido" / "Não lido") via formulário.
+- **Remover Livro:** Exclusão de um livro específico com requisição `DELETE`.
+- **Atualizar Status:** Botão "Marcar como Lido" que atualiza o status do livro na API via `PUT`.
+- **Tratamento de Erros:** Todas as requisições (`GET`, `POST`, `PUT`, `DELETE`) possuem tratamento de falhas.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## 🛠️ Tecnologias Utilizadas
 
-## Expanding the ESLint configuration
+- **React 19** (Biblioteca principal)
+- **TypeScript** (Tipagem estática de dados, props e eventos)
+- **Vite** (Ferramenta de build de alta performance)
+- **Axios** (Cliente HTTP para integração com a API)
+- **Hooks:** `useState`, `useEffect`
+- **crudcrud.com** (API REST temporária utilizada como backend)
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## 🧠 Conceitos Aplicados
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+Este projeto foi desenvolvido como parte de uma prática de React com TypeScript, atendendo aos seguintes requisitos técnicos:
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+1.  **Tipagem de Dados:** Definição do `type Book` (`_id`, `title`, `author`, `status`), utilizado em estados, props e retornos de requisições.
+2.  **Componentização:** Separação em `BookList`, `BookForm` e `BookItem`, cada um com responsabilidade única.
+3.  **Integração com API Real:** Requisições `GET`, `POST`, `PUT` e `DELETE` feitas com Axios, incluindo tipagem genérica das respostas (`axios.get<Book[]>`, `axios.post<Book>`, etc.).
+4.  **Manipulação de Eventos Tipados:** Uso de `React.FormEvent<HTMLFormElement>` no envio do formulário.
+5.  **Imutabilidade:** Atualização de estado através de métodos imutáveis (`.filter`, `.map`, spread `...`), incluindo remoção do campo `_id` do corpo da requisição `PUT` antes de enviá-la à API.
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+## 💻 Instruções para rodar o projeto localmente
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+Siga os passos abaixo para configurar o ambiente em sua máquina:
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+1. **Clone este repositório:**
+ ```git clone https://github.com/LeooSeixas/EBAC-M21-React-TypeScript.git```
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+2. **Acesse a pasta do projeto:**
+ ```cd EBAC-M21-React-TypeScript```
+
+3. **Instalar as dependências:**
+ ```npm install```
+
+4. **Executar a aplicação:**
+ ```npm run dev```
+
+5. **Acessar no navegador:**
+ O Vite geralmente abrirá o projeto em http://localhost:5173.
+
+> ⚠️ **Observação:** a URL da API utilizada em `src/App.tsx` é gerada pelo serviço [crudcrud.com](https://crudcrud.com) e expira após alguns dias. Para rodar o projeto com dados próprios, gere uma nova URL no site e substitua a constante `API_URL`.
+
+Desenvolvido por Leonardo Seixas - Estudo de React com TypeScript.
